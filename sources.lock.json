@@ -1,0 +1,37 @@
+{
+  "importedAt": "2026-09-08T21:34:57.3248894+04:00",
+  "sources": [
+    {
+      "directory": "flowframes",
+      "remote": "https://github.com/n00mkrad/flowframes.git",
+      "commit": "3fe2ecb755591201bda5624d97e6c513bfabd611"
+    },
+    {
+      "directory": "dlss5-visual-enhancer",
+      "remote": "https://github.com/Merserk/dlss5-visual-enhancer.git",
+      "commit": "3ad3da9c259636f80b5681088d711de470c895f7"
+    },
+    {
+      "directory": "nmkd-utils",
+      "remote": "https://github.com/Randy420Marsh/nmkd-utils.git",
+      "commit": "5dc88bccbbc56e1a92d423fc568201b68778eb4d"
+    },
+    {
+      "directory": "models-src/GMFSS_union",
+      "remote": "https://github.com/98mxr/GMFSS_union.git",
+      "commit": "117f5261dce639f84a13de3b36100a427dc91994"
+    },
+    {
+      "directory": "models-src/VFSS",
+      "remote": "https://github.com/routineLife1/VFSS.git",
+      "commit": "4169eb731b0492c2b4f11e81b4f516783a21c92b"
+    }
+  ],
+  "runtime": {
+    "version": "v7.0",
+    "archive": "downloads/DLSS.5.Visual.Enhancer.v7.0.zip",
+    "sha256": "995A3C8EC73CAC1DCE8B329279B2EC66F4B9F52048B7D119DCB46C6B7E0914CB",
+    "extractedPath": "runtime/dlss5-visual-enhancer-v7.0",
+    "gpuTested": false
+  }
+}

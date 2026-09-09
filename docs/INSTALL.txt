@@ -1,0 +1,16 @@
+AVFI — Aepstore Video Frame Interpolation
+
+Windows 10/11 x64. Choose any writable installation folder.
+RIFE NCNN uses Vulkan. GMFSS_union and VFSS currently require NVIDIA CUDA;
+download their optional Python environment and weights on the Models page.
+DLSS NR/FG requires a compatible NVIDIA RTX setup. NR is experimental.
+
+Settings -> Application: choose English or Russian and restart the application.
+Updates are checked at startup by default; this can be disabled in Settings.
+Use Check for updates, then Install update. The installer is downloaded from
+the official aepstore-dev/AVFI GitHub release, checked against SHA-256, and run
+in the current installation folder. Finish processing before updating.
+User configuration, queue, weights and temporary files are not removed.
+
+Source and releases: https://github.com/aepstore-dev/AVFI
+Third-party licenses and provenance: THIRD_PARTY_NOTICES.md in the repository.
