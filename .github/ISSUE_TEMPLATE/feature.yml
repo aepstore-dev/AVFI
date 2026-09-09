@@ -1,0 +1,30 @@
+name: Предложение / Feature request
+description: Новая функция или улучшение AVFI / Suggest an improvement.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Проверьте похожие предложения. Можно писать на русском или английском. / Check existing requests first. Russian and English are welcome."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу нужно решить? / What problem should this solve?
+      description: "Опишите сценарий и что сейчас неудобно. / Describe your use case and current difficulty."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение / Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы / Alternatives
+      description: "Есть ли обходной путь или другой вариант? / Is there a workaround or another approach?"
+  - type: textarea
+    id: references
+    attributes:
+      label: Примеры и ссылки / Examples and references
+      description: "Можно приложить макет, скриншот или ссылку на модель. / Attach a mockup, screenshot or model link if helpful."

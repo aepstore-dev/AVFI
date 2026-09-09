@@ -1,0 +1,29 @@
+name: Вопрос / Question
+description: Помощь с настройками, моделями и использованием / Ask for help.
+title: "[Question]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Можно писать на русском или английском. Не публикуйте личные данные. / Russian and English are welcome. Do not share private data."
+  - type: textarea
+    id: question
+    attributes:
+      label: Ваш вопрос / Your question
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Контекст / Context
+      description: "Что хотите сделать? При техническом вопросе укажите версию AVFI, Windows, GPU и модель. / What are you trying to do? Include version, Windows, GPU and model for technical questions."
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: Что уже пробовали / What you have tried
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Скриншоты и журнал / Screenshots and log
+      description: "Необязательно. / Optional."

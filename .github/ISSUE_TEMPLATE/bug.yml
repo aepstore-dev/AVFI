@@ -1,0 +1,71 @@
+name: Баг / Bug
+description: Ошибка, сбой или неправильный результат обработки / Report a bug.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Проверьте похожие Issues перед отправкой. Можно писать на русском или английском.
+        Issues публичны: удалите личные данные, токены и приватные пути из журналов и примеров.
+        Check existing issues first. Russian and English are welcome. Remove private data before uploading logs or media.
+  - type: input
+    id: version
+    attributes:
+      label: Версия AVFI / AVFI version
+      placeholder: "Например / e.g. 0.7.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows, GPU и драйвер / Windows, GPU and driver
+      placeholder: "Windows 11, RTX 4070 Ti Super, driver …"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Где возникла проблема? / Affected area
+      options:
+        - Интерполяция / Interpolation
+        - DLSS NR / FG
+        - Установка моделей / Model installation
+        - Очередь / Queue
+        - Экспорт / Export
+        - Установка и обновления / Installation and updates
+        - Интерфейс и язык / Interface and language
+        - Другое / Other
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Модель и параметры / Model and settings
+      description: "Укажите модель, множитель, кодек; для NR — пресет, интенсивность, масштаб и число проходов. Для проблем интерфейса можно написать «не применимо». / Include relevant processing settings, or N/A."
+      placeholder: "RIFE 4.26, 2×, H.264; input 1920×1080, 24 FPS…"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Как воспроизвести / Steps to reproduce
+      placeholder: "1. …\n2. …\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемый результат / Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Что происходит на самом деле / Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Журнал, скриншоты и пример / Logs, screenshots and sample
+      description: "Прикрепите журнал и, если возможно, короткий исходник и результат. Для NR-сравнения полезен experiment.json. / Attach logs and a small reproducible sample if possible."
