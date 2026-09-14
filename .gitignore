@@ -10,6 +10,8 @@
 /runtime/
 /dist/
 /work/
+/local-content/
+/docs/telegram-*
 /WinUIData/
 *.log
 *.user
