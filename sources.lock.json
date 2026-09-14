@@ -25,6 +25,11 @@
       "directory": "models-src/VFSS",
       "remote": "https://github.com/routineLife1/VFSS.git",
       "commit": "4169eb731b0492c2b4f11e81b4f516783a21c92b"
+    },
+    {
+      "directory": "models-src/Depth-Anything-V2",
+      "remote": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf"
     }
   ],
   "runtime": {

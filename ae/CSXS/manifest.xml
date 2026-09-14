@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="dev.aepstore.avfi" ExtensionBundleVersion="0.8.4" ExtensionBundleName="AVFI">
+ <ExtensionList><Extension Id="dev.aepstore.avfi.panel" Version="0.8.4"/><Extension Id="dev.aepstore.avfi.settings" Version="0.8.4"/></ExtensionList>
+ <ExecutionEnvironment><HostList><Host Name="AEFT" Version="[22.0,99.9]"/></HostList><LocaleList><Locale Code="All"/></LocaleList><RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="11.0"/></RequiredRuntimeList></ExecutionEnvironment>
+ <DispatchInfoList><Extension Id="dev.aepstore.avfi.panel"><DispatchInfo>
+  <Resources><MainPath>./client/index.html</MainPath><ScriptPath>./host/index.jsx</ScriptPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter><Parameter>--mixed-context</Parameter></CEFCommandLine></Resources>
+  <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle><UI><Type>Panel</Type><Menu>AVFI</Menu><Geometry><Size><Width>320</Width><Height>350</Height></Size><MinSize><Width>260</Width><Height>260</Height></MinSize></Geometry></UI>
+ </DispatchInfo></Extension><Extension Id="dev.aepstore.avfi.settings"><DispatchInfo>
+  <Resources><MainPath>./client/settings.html</MainPath><ScriptPath>./host/index.jsx</ScriptPath><CEFCommandLine><Parameter>--enable-nodejs</Parameter><Parameter>--mixed-context</Parameter></CEFCommandLine></Resources>
+  <Lifecycle><AutoVisible>true</AutoVisible></Lifecycle><UI><Type>Modeless</Type><Menu>AVFI Settings</Menu><Geometry><Size><Width>580</Width><Height>720</Height></Size><MinSize><Width>260</Width><Height>260</Height></MinSize></Geometry></UI>
+ </DispatchInfo></Extension></DispatchInfoList>
+</ExtensionManifest>

@@ -18,7 +18,7 @@
     <Product>AVFI — Aepstore Video Frame Interpolation</Product>
     <AssemblyTitle>AVFI</AssemblyTitle>
     <Company>Aepstore</Company>
-    <Version>0.7.0</Version>
+    <Version>0.8.4</Version>
     <RootNamespace>Flowframes.WinUI</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

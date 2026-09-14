@@ -1,0 +1,10 @@
+{
+  "id": "depth-anything-v2-small-518",
+  "source_commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+  "weights_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+  "sha256": "21f31799aca1d97c89231389907d5cc078855e58f309fe9f8e520bacf5aa8190",
+  "size": 98941039,
+  "url": "https://github.com/aepstore-dev/AVFI/releases/download/v0.8.0/AVFI-Depth-Small-518.onnx",
+  "input_size": 518,
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AVFI</title><link rel="stylesheet" href="style.css"></head>
+<body data-settings-window="true">
+<header hidden><b>AVFI <span>for After Effects</span></b><button id="settingsTop" class="icon" title="Settings" aria-label="Settings">☰</button></header>
+<main hidden>
+<div class="mode-grid" aria-label="Processing mode">
+<button id="interpolateMode" class="mode-card active"><strong>Interpolate</strong><small>Smooth slow motion</small></button>
+<button id="nrMode" class="mode-card"><strong>Neural render</strong><small>DLSS NR enhancement</small></button>
+<button id="bothMode" class="mode-card"><strong>Interpolate + NR</strong><small>Process in sequence</small></button>
+<button id="depthMode" class="mode-card"><strong>DepthMap</strong><small>Relative depth sequence</small></button>
+</div>
+<div id="factorRow" class="parameter-row"><span>Slow motion</span><select id="factor" aria-label="Slow motion factor"><option value="2">2×</option><option value="4">4×</option><option value="8" selected>8×</option><option value="12">12×</option></select></div>
+<div id="scaleRow" class="parameter-row" hidden><span>NR output scale</span><select id="scale" aria-label="NR scale"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+<div class="action-row"><button id="settingsButton" class="outline">Settings</button><button class="primary" id="start">Start processing</button></div>
+<div id="jobBar"><div class="status-row"><span id="status">Ready</span><button id="cancel" class="small" disabled>Cancel</button></div><progress id="progress" hidden max="1" value="0"></progress></div>
+<details class="utility"><summary>Job details</summary><button id="import">Import result</button><button id="open">Open output</button><pre id="log"></pre></details>
+</main>
+<div id="settingsPanel" class="settings-panel" hidden>
+<div class="settings-heading"><b>Settings</b><button id="closeSettings" class="icon" aria-label="Close settings">✕</button></div>
+<div class="settings-grid">
+<label>Output folder<div class="input-action"><input id="folder"><button id="chooseFolder" title="Choose output folder" aria-label="Choose output folder">…</button></div></label>
+<label>Source render<select id="format"><option value="mov">MOV</option><option value="avi">AVI</option></select></label>
+<label>Interpolation model<select id="model" disabled><option value="">Loading models…</option></select><button id="refreshModels" class="small">Refresh models</button><small id="modelStatus" role="status"></small></label>
+<label>AE Output Module<select id="template"><option value="">Select a template</option></select><button id="templates" class="small">Refresh templates</button></label>
+<label>Depth model<select disabled><option>Depth Anything V2 Small · 518</option></select></label>
+<label>Depth device<select id="device"><option value="directml">GPU · DirectML</option><option value="cpu">CPU</option></select></label>
+<label>GPU index<input id="gpu" type="number" min="0" value="0"></label>
+<label class="switch"><input id="invert" type="checkbox"><span></span>Invert depth</label>
+<label>NR preset<select id="nrPreset"><option value="balanced">Balanced</option><option value="cinematic">Cinematic</option></select></label>
+<label>NR intensity<input id="intensity" type="number" min="0" max="2" step="0.1" value="1"></label>
+<label>NR passes<select id="passes"><option>1</option><option>2</option><option>3</option></select></label>
+<label>UI size<select id="uiSize"><option value="compact">Compact</option><option value="comfortable">Comfortable</option></select></label>
+<label class="full switch"><input id="alpha" type="checkbox"><span></span>Preserve alpha</label>
+<small class="full">Alpha requires a verified model and an RGB+Alpha render template. RGB processing may reduce bit depth or change color. Depth is relative and may flicker.</small>
+<label class="full">AVFI executable<div class="input-action"><input id="appPath"><button id="locate" title="Locate AVFI" aria-label="Locate AVFI">…</button></div><button id="autoFind" class="small">Find automatically</button><small id="appDiscoveryStatus"></small></label>
+<button id="installDepth" class="full">Install DepthMap model</button>
+</div>
+</div>
+<select id="mode" hidden><option value="interpolate">Interpolate</option><option value="nr">DLSS NR</option><option value="both">Interpolate → DLSS NR</option><option value="depth">DepthMap</option></select>
+<script src="discovery.js"></script><script src="panel.js"></script></body></html>

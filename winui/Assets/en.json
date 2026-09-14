@@ -281,5 +281,6 @@
   "Доступно обновление": "Update available",
   "Откройте настройки": "Open Settings",
   "Не удалось проверить обновления": "Could not check for updates",
-  "Загрузка обновления": "Downloading update"
+  "Загрузка обновления": "Downloading update",
+  "Установить DepthMap": "Install DepthMap"
 }

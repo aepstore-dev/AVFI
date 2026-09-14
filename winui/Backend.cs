@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text;
+using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -25,103 +26,35 @@ internal static class Locations
 
 internal sealed class Backend
 {
-    Process? process;
-    string jobFile = "";
-    bool dlss;
-    bool external;
-    bool cancelling;
-    public static bool IsExternal(JsonObject job) => job["ai"]?.ToString() is "GMFSS_union" or "VFSS";
-    public bool Running => process is { HasExited: false };
+    string? id;
+    public bool Running => id != null;
     public event Action<JsonObject>? Event;
-    void Send(string line)
-    {
-        try { if (JsonNode.Parse(line) is JsonObject obj) { if (obj["type"] == null && obj["event"] != null) obj["type"] = obj["event"]!.ToString(); Event?.Invoke(obj); } }
-        catch (JsonException) { Event?.Invoke(new JsonObject { ["type"] = "log", ["message"] = line }); }
-    }
+    public static bool IsExternal(JsonObject job) => job["ai"]?.ToString() is "GMFSS_union" or "VFSS";
     public async Task Run(JsonObject job, bool useDlss = false)
     {
-        if (Running) throw new InvalidOperationException(L.T("Обработка уже запущена."));
-        cancelling = false;
-        Directory.CreateDirectory(Path.Combine(Locations.Data, "jobs"));
-        jobFile = Path.Combine(Locations.Data, "jobs", Guid.NewGuid() + ".json");
-        await File.WriteAllTextAsync(jobFile, job.ToJsonString());
-        external = !useDlss && IsExternal(job);
-        dlss = useDlss || external;
-        var info = new ProcessStartInfo { FileName = dlss ? Locations.Python : Locations.Engine, UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Locations.Root, RedirectStandardInput = dlss, RedirectStandardOutput = dlss, RedirectStandardError = dlss };
-        if (dlss)
-        {
-            info.StandardOutputEncoding = Encoding.UTF8;
-            info.StandardErrorEncoding = Encoding.UTF8;
-            info.Environment["PYTHONIOENCODING"] = "utf-8";
-        }
-        if (external)
-        {
-            bool setup = job["action"]?.ToString() == "download";
-            if (!setup) info.FileName = Path.Combine(Locations.Root, "runtime", "interpolation-cuda", "python", "python.exe");
-            if (!File.Exists(info.FileName)) throw new IOException(L.T("Откройте «Модели» и нажмите «Загрузить выбранную модель»: требуется локальное CUDA-окружение."));
-            info.ArgumentList.Add(Path.Combine(Locations.Root, "model-backend", setup ? "setup_models.py" : "interpolate.py"));
-            info.ArgumentList.Add("--root"); info.ArgumentList.Add(Locations.Root);
-            info.ArgumentList.Add("--job"); info.ArgumentList.Add(jobFile);
-            info.Environment["PYTHONUNBUFFERED"] = "1";
-        }
-        else if (dlss)
-        {
-            info.ArgumentList.Add(Path.Combine(AppContext.BaseDirectory, "Dlss", "bridge.py"));
-            info.ArgumentList.Add("--runtime"); info.ArgumentList.Add(Locations.Runtime);
-            info.ArgumentList.Add("--job"); info.ArgumentList.Add(jobFile);
-        }
-        else { info.ArgumentList.Add("--worker"); info.ArgumentList.Add(jobFile); }
-        process = Process.Start(info) ?? throw new IOException(L.T("Не удалось запустить движок."));
-        try
-        {
-            if (dlss)
-            {
-                async Task Read(StreamReader reader, bool error)
-                {
-                    while (await reader.ReadLineAsync() is { } line)
-                        if (error) Event?.Invoke(new JsonObject { ["type"] = "log", ["message"] = line }); else Send(line);
+        if (Running) throw new InvalidOperationException(L.T("��������� ��� ��������."));
+        id = Guid.NewGuid().ToString();
+        try {
+            var client = await ApiConnection.Connect();
+            var request = new JsonObject { ["request_id"] = id, ["kind"] = "engine", ["job"] = job.DeepClone(), ["dlss"] = useDlss };
+            if (job["action"]?.ToString() == "depth-install") request = new JsonObject { ["request_id"] = id, ["kind"] = "ae", ["mode"] = "depth-install" };
+            using var submitted = await client.PostAsync("/v1/jobs", new StringContent(request.ToJsonString(), Encoding.UTF8, "application/json"));
+            submitted.EnsureSuccessStatusCode();
+            int after = 0;
+            while (true) {
+                var state = JsonNode.Parse(await client.GetStringAsync($"/v1/jobs/{id}?after={after}"))!.AsObject();
+                foreach (var e in state["events"]!.AsArray()) { after = e!["sequence"]!.GetValue<int>(); Event?.Invoke(e.AsObject()); }
+                if (after >= state["event_count"]!.GetValue<int>() && state["state"]!.ToString() is "completed" or "failed" or "cancelled" or "interrupted") {
+                    if (state["state"]!.ToString() != "completed") Event?.Invoke(new JsonObject { ["type"] = state["state"]!.ToString() == "cancelled" ? "cancelled" : "error", ["message"] = state["error"]?.ToString() ?? state["state"]!.ToString() });
+                    break;
                 }
-                await Task.WhenAll(Read(process.StandardOutput, false), Read(process.StandardError, true), process.WaitForExitAsync());
+                await Task.Delay(250);
             }
-            else
-            {
-                long position = 0;
-                string pending = "";
-                async Task ReadEvents()
-                {
-                    string path = jobFile + ".events";
-                    if (!File.Exists(path)) return;
-                    using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-                    file.Seek(position, SeekOrigin.Begin);
-                    using var reader = new StreamReader(file);
-                    pending += await reader.ReadToEndAsync(); position = file.Position;
-                    int end;
-                    while ((end = pending.IndexOf('\n')) >= 0) { Send(pending[..end]); pending = pending[(end + 1)..]; }
-                }
-                while (!process.HasExited) { await ReadEvents(); await Task.Delay(180); }
-                await ReadEvents();
-            }
-            if (process.ExitCode != 0) Event?.Invoke(new JsonObject { ["type"] = cancelling ? "cancelled" : "error", ["message"] = cancelling ? L.T("Обработка отменена") : L.I($"Движок завершился с кодом {process.ExitCode}. Подробности в журнале.") });
-        }
-        finally { process.Dispose(); process = null; }
+        } finally { id = null; }
     }
-    public async Task Cancel()
-    {
-        if (!Running) return;
-        cancelling = true;
-        var current = process!;
-        if (dlss) { await current.StandardInput.WriteLineAsync("cancel"); await current.StandardInput.FlushAsync(); }
-        else await File.WriteAllTextAsync(jobFile + ".command", "cancel");
-        var exited = current.WaitForExitAsync();
-        if (await Task.WhenAny(exited, Task.Delay(8000)) != exited) { try { current.Kill(true); } catch (InvalidOperationException) { } }
-    }
-    public async Task Pause(bool value)
-    {
-        if (!Running) return;
-        if (external) { await process!.StandardInput.WriteLineAsync(value ? "pause" : "resume"); await process.StandardInput.FlushAsync(); }
-        else if (!dlss) await File.WriteAllTextAsync(jobFile + ".command", value ? "pause" : "resume");
-    }
-    public void Kill() { try { if (Running) process!.Kill(true); } catch { } }
+    public async Task Cancel() { if (id != null) { var c = await ApiConnection.Connect(); using var r = await c.PostAsync($"/v1/jobs/{id}/cancel", null); r.EnsureSuccessStatusCode(); } }
+    public async Task Pause(bool value) { if (id != null) { var c = await ApiConnection.Connect(); using var r = await c.PostAsync($"/v1/jobs/{id}/pause", new StringContent(new JsonObject { ["paused"] = value }.ToJsonString(), Encoding.UTF8,"application/json")); r.EnsureSuccessStatusCode(); } }
+    public void Kill() { _ = Cancel(); }
     public static async Task<string> Capture(string exe, params string[] arguments)
     {
         var info = new ProcessStartInfo(exe) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
@@ -142,4 +75,3 @@ internal sealed class QueueItem
     public string Output { get; set; } = "";
     public override string ToString() => $"{State}   ·   {Path.GetFileName(Job["input"]?.ToString())}   ·   {Job["factor"]}×   ·   {(Dlss ? "DLSS" : Job["ai"])}";
 }
-
