@@ -21,9 +21,11 @@ For hands-on review, use a short clip you own and a copy of an AE project, follo
 | Shared processing | [Job queue](service/JobQueue.cs), [AE pipeline](service/AePipeline.cs), [local API](docs/API.md) | Progress, cancellation, idempotent requests, and restart behavior shared by desktop and AE clients. |
 | Reproducibility | [Build guide](docs/BUILD.md), [release procedure](docs/RELEASING.md) | Runtime/model requirements and which hardware checks remain manual. |
 
-## Contribution and attribution
+## My contribution and attribution
 
-Nikita Vakhrushev's stated contribution covers product requirements, interface design, architecture, implementation review, and security/operations decisions, using AI-assisted development. AVFI integrates and modifies existing software; it does not claim authorship of the underlying neural models. Flowframes, the DLSS integration, model implementations, and other dependencies are credited in [third-party notices](THIRD_PARTY_NOTICES.md). The walkthrough describes the application and integration layer without attributing all source code to one person.
+I define the product requirements, design the interface and architecture, review the implementation, and take responsibility for security and operational decisions. I actively use AI-assisted development.
+
+AVFI uses existing software and neural models. Flowframes, the DLSS integration, model implementations, and other dependencies are credited in [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
