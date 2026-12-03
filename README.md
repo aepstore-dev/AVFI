@@ -1,10 +1,31 @@
 # AVFI
 
+[English](README.md) · [Русский](README-RU.md)
+
 **Aepstore Video Frame Interpolation** — a Windows desktop application for video frame interpolation and experimental neural rendering.
 
 [Download 0.8.4 Alpha 1 — includes the After Effects panel](https://github.com/aepstore-dev/AVFI/releases/tag/v0.8.4-alpha.1) · [Stable release](https://github.com/aepstore-dev/AVFI/releases/latest)
 
 **0.8.4 is an Alpha for testing.** Stable update checks do not install prereleases. The Alpha installer updates an existing AVFI installation; use a copy of your AE project for testing.
+
+## Start here
+
+View the [existing frame comparison](#neural-rendering-comparison), then read the [AE workflow](docs/AFTER-EFFECTS.md) and [validation limits](docs/releases/v0.8.4-alpha.1.md). The comparison shows processed output, not the desktop or AE interface. It does not establish temporal consistency or performance.
+
+For hands-on review, use a short clip you own and a copy of an AE project, following the quick start below. Choose a backend supported by your GPU. The source checkout alone does not include runtime binaries or model weights; see [build requirements](docs/BUILD.md).
+
+| Area | Source | What to examine |
+| --- | --- | --- |
+| Desktop UI | [Main window](winui/MainWindow.cs), [settings](winui/SettingsPages.cs) | User-facing controls and backend configuration. |
+| Creator workflow | [AE panel](ae/client/panel.js), [AE host script](ae/host/index.jsx) | Moving work between the creative application and processing service. |
+| Shared processing | [Job queue](service/JobQueue.cs), [AE pipeline](service/AePipeline.cs), [local API](docs/API.md) | Progress, cancellation, idempotent requests, and restart behavior shared by desktop and AE clients. |
+| Reproducibility | [Build guide](docs/BUILD.md), [release procedure](docs/RELEASING.md) | Runtime/model requirements and which hardware checks remain manual. |
+
+## My contribution and attribution
+
+I define the product requirements, design the interface and architecture, review the implementation, and take responsibility for security and operational decisions. I actively use AI-assisted development.
+
+AVFI uses existing software and neural models. Flowframes, the DLSS integration, model implementations, and other dependencies are credited in [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Features
 
